@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #08080F;
+  --bg-secondary: #111118;
+  --bg-card: #16161F;
+  --bg-card-hover: #1C1C28;
+  --text-primary: #E8E8ED;
+  --text-secondary: #9898A6;
+  --text-muted: #5A5A6E;
+  --accent-gold: #C4A44A;
+  --accent-gold-bright: #E8C84A;
+  --accent-green: #166a32;
+  --accent-green-bright: #22A04D;
+  --accent-red: #C44A4A;
+  --accent-blue: #4A7AC4;
+  --border-subtle: #222230;
+  --border-active: #333345;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 2px; }
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(196,164,74,0.15); }
+  50% { box-shadow: 0 0 40px rgba(196,164,74,0.3); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  border-color: var(--accent-gold);
+}
+
+/* Isometric game styles */
+.iso-grid {
+  transform: rotateX(60deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+}
+
+.game-card-gradient {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.scenario-card {
+  background: linear-gradient(180deg, rgba(22,22,31,0.95) 0%, rgba(8,8,15,0.98) 100%);
+  backdrop-filter: blur(20px);
+}
+
+/* Terrain patterns for game */
+.terrain-desert {
+  background: linear-gradient(180deg, #2a1f0e 0%, #1a150a 100%);
+}
+.terrain-snow {
+  background: linear-gradient(180deg, #1a2030 0%, #0e1520 100%);
+}
+.terrain-forest {
+  background: linear-gradient(180deg, #0a1f0e 0%, #051510 100%);
+}
